@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete DSA Master Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .section-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+            color: white;
+        }
+        
+        .section-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .topic-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #1f2937;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .code-block {
+            background: #1a202c;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+            border-left: 4px solid #4299e1;
+        }
+        
+        .complexity-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin: 0.25rem;
+        }
+        
+        .complexity-excellent {
+            background: #10b981;
+            color: white;
+        }
+        
+        .complexity-good {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .complexity-fair {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .complexity-poor {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .audio-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .audio-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .audio-btn.loading {
+            background: #6b7280;
+            cursor: not-allowed;
+        }
+        
+        .audio-btn.playing {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        
+        .practice-question {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1f2937;
+        }
+        
+        .practice-question .answer {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #ecfdf5;
+            border-left: 4px solid #10b981;
+            border-radius: 0.25rem;
+            color: #1f2937;
+        }
+        
+        .toggle-answer-btn {
+            margin-top: 0.75rem;
+            font-size: 0.875rem;
+            color: #4f46e5;
+            cursor: pointer;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            background: #eef2ff;
+            border-radius: 0.25rem;
+            transition: all 0.2s;
+        }
+        
+        .toggle-answer-btn:hover {
+            background: #ddd6fe;
+        }
+        
+        .visualization {
+            background: #f1f5f9;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        
+        .node {
+            display: inline-block;
+            width: 3rem;
+            height: 3rem;
+            background: #3b82f6;
+            color: white;
+            border-radius: 50%;
+            line-height: 3rem;
+            margin: 0.25rem;
+            font-weight: bold;
+        }
+        
+        .array-element {
+            display: inline-block;
+            width: 3rem;
+            height: 3rem;
+            background: #10b981;
+            color: white;
+            border: 2px solid #065f46;
+            line-height: 2.75rem;
+            margin: 0.125rem;
+            font-weight: bold;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 0.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 0.25rem;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #1f2937;
+        }
+        
+        .nav-tab {
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0 0.25rem;
+        }
+        
+        .nav-tab.active {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 text-gray-800 min-h-screen">
+
+    <!-- Header and Navigation -->
+    <header class="bg-black bg-opacity-20 backdrop-filter backdrop-blur-lg sticky top-0 z-50 border-b border-white border-opacity-10">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-white">🚀 DSA Master Academy</h1>
+            <div class="space-x-4 text-lg font-medium">
+                <button class="nav-tab active" onclick="showTab('fundamentals')">Fundamentals</button>
+                <button class="nav-tab" onclick="showTab('datastructures')">Data Structures</button>
+                <button class="nav-tab" onclick="showTab('algorithms')">Algorithms</button>
+                <button class="nav-tab" onclick="showTab('practice')">Practice</button>
+                <button class="nav-tab" onclick="showTab('cheatsheet')">Cheat Sheet</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-5xl font-extrabold text-white mb-4">Complete DSA Mastery Guide</h2>
+            <p class="mt-4 text-xl text-gray-200">Everything you need to master Data Structures & Algorithms 🎯</p>
+            <div class="progress-bar mt-6">
+                <div class="progress-fill" style="width: 0%" id="progress-bar"></div>
+            </div>
+            <p class="text-white mt-2" id="progress-text">Progress: 0% Complete</p>
+        </div>
+
+        <!-- Fundamentals Tab -->
+        <div id="fundamentals" class="tab-content active">
+            <section class="section-card">
+                <h3 class="text-4xl font-bold mb-8 text-center">🎯 DSA Fundamentals</h3>
+
+                <div class="topic-card">
+                    <h4 class="text-2xl font-semibold mb-4 text-indigo-600">1. What are Data Structures & Algorithms?</h4>
+                    <p class="mb-4"><strong>Data Structure:</strong> A way to organize and store data efficiently for easy access and modification.</p>
+                    <p class="mb-4"><strong>Algorithm:</strong> A step-by-step procedure to solve a problem or perform a task.</p>
+                    <p class="mb-4"><strong>Why study them together?</strong> To write efficient, scalable programs that can handle large amounts of data.</p>
+
+                    <div class="visualization">
+                        <h5 class="font-semibold mb-3">Real-world Example: Library System</h5>
+                        <p>🏛️ <strong>Data Structure:</strong> How books are organized (by category, author, etc.)</p>
+                        <p>🔍 <strong>Algorithm:</strong> How you find a specific book (search strategy)</p>
+                    </div>
+
+                    <button class="audio-btn mt-4" onclick="playAudio(this, 'Explain what data structures and algorithms are, using the library system analogy.')">
+                        🎵 Explain this concept
+                    </button>
+                </div>
+
+                <div class="topic-card">
+                    <h4 class="text-2xl font-semibold mb-4 text-indigo-600">2. Big O Notation Mastery</h4>
+                    <p class="mb-4">Big O describes how an algorithm's performance scales with input size. Think of it as the "growth rate" of your algorithm.</p>
+
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">📊 Common Complexities (Best to Worst)</h5>
+                            <div class="space-y-2">
+                                <div class="complexity-badge complexity-excellent">O(1) - Constant</div>
+                                <div class="complexity-badge complexity-excellent">O(log n) - Logarithmic</div>
+                                <div class="complexity-badge complexity-good">O(n) - Linear</div>
+                                <div class="complexity-badge complexity-good">O(n log n) - Linearithmic</div>
+                                <div class="complexity-badge complexity-fair">O(n²) - Quadratic</div>
+                                <div class="complexity-badge complexity-poor">O(2ⁿ) - Exponential</div>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">🌟 Real Examples</h5>
+                            <ul class="space-y-2 text-sm">
+                                <li><strong>O(1):</strong> Accessing array element by index</li>
+                                <li><strong>O(log n):</strong> Binary search in sorted array</li>
+                                <li><strong>O(n):</strong> Finding max element in unsorted array</li>
+                                <li><strong>O(n log n):</strong> Merge sort, heap sort</li>
+                                <li><strong>O(n²):</strong> Bubble sort, selection sort</li>
+                                <li><strong>O(2ⁿ):</strong> Recursive Fibonacci (naive)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="code-block mt-6">
+                        <h5 class="text-white font-semibold mb-2">🔍 Complexity Analysis Example</h5>
+                        <pre class="text-gray-300"><code>// O(n²) - Nested loops
+for (let i = 0; i < n; i++) {        // Runs n times
+    for (let j = 0; j < n; j++) {    // Runs n times for each i
+        console.log(i, j);           // O(1) operation
+    }
+}
+// Total: n × n × 1 = O(n²)</code></pre>
+                    </div>
+
+                    <button class="audio-btn mt-4" onclick="playAudio(this, 'Explain Big O notation with examples, focusing on how to analyze nested loops and common complexities.')">
+                        🎵 Deep dive into Big O
+                    </button>
+                </div>
+
+                <div class="topic-card">
+                    <h4 class="text-2xl font-semibold mb-4 text-indigo-600">3. Recursion vs Iteration</h4>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold text-green-600 mb-3">🔄 Recursive Approach</h5>
+                            <ul class="space-y-1 mb-4 text-sm">
+                                <li>✅ Elegant and clean code</li>
+                                <li>✅ Great for tree/graph problems</li>
+                                <li>❌ More memory usage (call stack)</li>
+                                <li>❌ Can cause stack overflow</li>
+                            </ul>
+                            <div class="code-block">
+                                <pre class="text-gray-300"><code>function factorial(n) {
+    if (n <= 1) return 1;    // Base case
+    return n * factorial(n-1); // Recursive call
+}
+// Time: O(n), Space: O(n)</code></pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold text-blue-600 mb-3">🔁 Iterative Approach</h5>
+                            <ul class="space-y-1 mb-4 text-sm">
+                                <li>✅ Memory efficient</li>
+                                <li>✅ No stack overflow risk</li>
+                                <li>❌ Sometimes more complex logic</li>
+                                <li>❌ Less intuitive for some problems</li>
+                            </ul>
+                            <div class="code-block">
+                                <pre class="text-gray-300"><code>function factorial(n) {
+    let result = 1;
+    for (let i = 2; i <= n; i++) {
+        result *= i;
+    }
+    return result;
+}
+// Time: O(n), Space: O(1)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="audio-btn mt-4" onclick="playAudio(this, 'Compare recursion and iteration, explaining when to use each approach with the factorial example.')">
+                        🎵 Recursion vs Iteration
+                    </button>
+                </div>
+
+                <div class="quiz-container">
+                    <h4 class="text-2xl font-semibold mb-4 text-gray-800">🧠 Fundamentals Quiz</h4>
+                    <div class="space-y-4">
+                        <div class="practice-question">
+                            <p><strong>Q1:</strong> What's the time complexity of this code?</p>
+                            <pre class="bg-gray-100 p-2 rounded mt-2 text-sm"><code>for (i = 1; i < n; i *= 2) {
+    console.log(i);
+}</code></pre>
+                            <div class="toggle-answer-btn" onclick="toggleAnswer(this)">Show Answer</div>
+                            <div class="answer">
+                                <p><strong>A:</strong> O(log n) - The loop runs log₂(n) times because i doubles each iteration (1, 2, 4, 8, 16...)</p>
+                            </div>
+                        </div>
+
+                        <div class="practice-question">
+                            <p><strong>Q2:</strong> Which is better for calculating Fibonacci(50): recursive or iterative?</p>
+                            <div class="toggle-answer-btn" onclick="toggleAnswer(this)">Show Answer</div>
+                            <div class="answer">
+                                <p><strong>A:</strong> Iterative! Recursive Fibonacci is O(2ⁿ) while iterative is O(n). For n=50, recursive would take billions of operations!</p>
+                            </div>
+                        </div>
+
+                        <div class="practice-question">
+                            <p><strong>Q3:</strong> Why is binary search O(log n) instead of O(n)?</p>
+                            <div class="toggle-answer-btn" onclick="toggleAnswer(this)">Show Answer</div>
+                            <div class="answer">
+                                <p><strong>A:</strong> Because it eliminates half the remaining elements in each step. For 1000 elements, it only needs ~10 comparisons instead of up to 1000.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Data Structures Tab -->
+        <div id="datastructures" class="tab-content">
+            <section class="section-card">
+                <h3 class="text-4xl font-bold mb-8 text-center">🏗️ Essential Data Structures</h3>
+
+                <div class="topic-card">
+                    <h4 class="text-2xl font-semibold mb-4 text-indigo-600">1. Arrays - The Foundation</h4>
+                    <p class="mb-4">Arrays store elements in contiguous memory locations, enabling O(1) random access.</p>
+
+                    <div class="visualization">
+                        <h5 class="font-semibold mb-3">Array Visualization</h5>
+                        <div class="flex justify-center items-center space-x-1">
+                            <div class="array-element">5</div>
+                            <div class="array-element">3</div>
+                            <div class="array-element">8</div>
+                            <div class="array-element">1</div>
+                            <div class="array-element">9</div>
+                        </div>
+                        <p class="mt-2 text-sm">Index: 0, 1, 2, 3, 4</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">⚡ Strengths</h5>
+                            <ul class="space-y-1 text-sm">
+                                <li>• O(1) random access by index</li>
+                                <li>• Memory efficient (contiguous)</li>
+                                <li>• Cache-friendly</li>
+                                <li>• Simple to understand and use</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">⚠️ Weaknesses</h5>
+                            <ul class="space-y-1 text-sm">
+                                <li>• Fixed size (in many languages)</li>
+                                <li>• O(n) insertion/deletion</li>
+                                <li>• Wasted memory if not full</li>
+                                <li>• O(n) search in unsorted array</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="code-block mt-6">
+                        <h5 class="text-white font-semibold mb-2">📝 Common Array Operations</h5>
+                        <pre class="text-gray-300"><code>// Access: O(1)
+let element = arr[2];
+
+// Search: O(n)
+let index = arr.indexOf(target);
+
+// Insert at end: O(1) amortized
+arr.push(newElement);
+
+// Insert at beginning: O(n)
+arr.unshift(newElement);
+
+// Delete from end: O(1)
+arr.pop();
+
+// Delete from beginning: O(n)
+arr.shift();</code></pre>
+                    </div>
+
+                    <button class="audio-btn mt-4" onclick="playAudio(this, 'Explain arrays, their memory layout, time complexities of operations, and when to use them.')">
+                        🎵 Master Arrays
+                    </button>
+                </div>
+
+                <div class="topic-card">
+                    <h4 class="text-2xl font-semibold mb-4 text-indigo-600">2. Linked Lists - Dynamic Flexibility</h4>
+                    <p class="mb-4">Linked lists store elements in nodes connected by pointers, allowing dynamic size.</p>
+
+                    <div class="visualization">
+                        <h5 class="font-semibold mb-3">Singly Linked List</h5>
+                        <div class="flex justify-center items-center space-x-2">
+                            <div class="flex items-center">
+                                <div class="node">5</div>
+                                <div class="text-lg">→</div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="node">3</div>
+                                <div class="text-lg">→</div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="node">8</div>
+                                <div class="text-lg">→</div>
+                            </div>
+                            <div class="node bg-gray-400">∅</div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-4 mt-6">
+                        <div>
+                            <h5 class="font-semibold mb-3 text-green-600">Singly Linked</h5>
+                            <ul class="space-y-1 text-sm">
+                                <li>• One direction traversal</li>
+                                <li>• Less memory per node</li>
+                                <li>• Good for stacks</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3 text-blue-600">Doubly Linked</h5>
+                            <ul class="space-y-1 text-sm">
+                                <li>• Bidirectional traversal</li>
+                                <li>• More memory per node</li>
+                                <li>• Good for deques</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3 text-purple-600">Circular</h5>
+                            <ul class="space-y-1 text-sm">
+                                <li>• Last points to first</li>
+                                <li>• No null pointers</li>
+                                <li>• Good for round-robin</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="code-block mt-6">
+                        <h5 class="text-white font-semibold mb-2">🔗 Linked List Implementation</h5>
+                        <pre class="text-gray-300"><code>class ListNode {
+    constructor(val = 0, next = null) {
+        this.val = val;
+        this.next = next;
+    }
+}
+
+class LinkedList {
+    constructor() {
+        this.head = null;
+        this.size = 0;
+    }
+    
+    // Insert at beginning: O(1)
+    prepend(val) {
+        this.head = new ListNode(val, this.head);
+        this.size++;
+    }
+    
+    // Search: O(n)
+    find(val) {
+        let current = this.head;
+        while (current) {
+            if (current.val === val) return current;
+            current = current.next;
+        }
+        return null;
+    }
+}</code></pre>
+                    </div>
+
+                    <button class="audio-btn mt-4" onclick="playAudio(this, 'Explain linked lists, their types, implementation, and advantages over arrays.')">
+                        🎵 Master Linked Lists
+                    </button>
+                </div>
+
+                <div class="topic-card">
+                    <h4 class="text-2xl font-semibold mb-4 text-indigo-600">3. Stacks & Queues - LIFO vs FIFO</h4>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold text-red-600 mb-3">📚 Stack (LIFO)</h5>
+                            <p class="text-sm mb-3">Last In, First Out - like a stack of plates</p>
+
+                            <div class="visualization">
+                                <div class="flex flex-col items-center space-y-1">
+                                    <div class="array-element bg-red-500">8</div>
+                                    <div class="array-element bg-red-500">3</div>
+                                    <div class="array-element bg-red-500">5</div>
+                                    <div class="text-sm font-semibold">↑ Top</div>
+                                </div>
+                            </div>
+
+                            <div class="code-block mt-4">
+                                <pre class="text-gray-300 text-sm"><code>// Stack operations
+stack.push(8);     // O(1)
+stack.push(3);     // O(1)
+let top = stack.pop(); // O(1), returns 3
+let peek = stack.top(); // O(1), returns 8
+
+// Use cases:
+// - Function call stack
+// - Undo operations
+// - Expression evaluation
+// - Browser history</code></pre>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h5 class="font-semibold text-blue-600 mb-3">🚶 Queue (FIFO)</h5>
+                            <p class="text-sm mb-3">First In, First Out - like a line of people</p>
+
+                            <div class="visualization">
+                                <div class="flex items-center space-x-2">
+                                    <div class="text-sm">Front →</div>
+                                    <div class="array-element bg-blue-500">5</div>
+                                    <div class="array-element bg-blue-500">3</div>
+                                    <div class="array-element bg-blue-500">8</div>
+                                    <div class="text-sm">← Rear</div>
+                                </div>
+                            </div>
+
+                            <div class="code-block mt-4">
+                                <pre class="text-gray-300 text-sm"><code>// Queue operations
+queue.enqueue(5);  // O(1)
+queue.enqueue(3);  // O(1)
+let front = queue.dequeue(); // O(1), returns 5
+let peek = queue.front(); // O(1), returns 3
+
+// Use cases:
+// - BFS traversal
+// - Process scheduling
+// - Print queue
+// - Breadth-first search</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="audio-btn mt-4" onclick="playAudio(this, 'Explain stacks and queues, their operations, implementations, and real-world applications.')">
+                        🎵 Stacks & Queues Deep Dive
+                    </button>
+                </div>
+
+                <div class="topic-card">
+                    <h4 class="text-2xl font-semibold mb-4 text-indigo-600">4. Trees - Hierarchical Power</h4>
+                    <p class="mb-4">Trees organize data hierarchically, enabling efficient search, insertion, and deletion operations.</p>
+
+                    <div class="visualization">
+                        <h5 class="font-semibold mb-3">Binary Search Tree</h5>
+                        <div class="flex flex-col items-center space-y-4">
+                            <div class="node bg-purple-500">8</div>
+                            <div class="flex items-center space-x-8">
+                                <div class="node bg-purple-500">3</div>
+                                <div class="node bg-purple-500">10</div>
+                            </div>
+                            <div class="flex items-center space-x-16">
+                                <div class="flex space-x-4">
+                                    <div class="node bg-purple-500">1</div>
+                                    <div class="node bg-purple-500">6</div>
+                                </div>
+                                <div class="node bg-purple-500">14</div>
+                            </div>
+                        </div>
+                        <p class="mt-2 text-sm">Left
+                            < Parent < Right property maintained</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">🌟 BST Properties</h5>
+                            <ul class="space-y-1 text-sm">
+                                <li>• Left subtree
+                                    < Root < Right subtree</li>
+                                        <li>• In-order traversal gives sorted sequence</li>
+                                        <li>• Average O(log n) search/insert/delete</li>
+                                        <li>• Worst case O(n) if unbalanced</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">🚀 Tree Traversals</h5>
+                            <ul class="space-y-1 text-sm">
+                                <li>• <strong>In-order:</strong> Left → Root → Right</li>
+                                <li>• <strong>Pre-order:</strong> Root → Left → Right</li>
+                                <li>• <strong>Post-order:</strong> Left → Right → Root</li>
+                                <li>• <strong>Level-order:</strong> BFS (layer by layer)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="code-block mt-6">
+                        <h5 class="text-white font-semibold mb-2">🌳 BST Implementation</h5>
+                        <pre class="text-gray-300"><code>class TreeNode {
+    constructor(val) {
+        this.val = val;
+        this.left = null;
+        this.right = null;
+    }
+}
+
+class BST {
+    constructor() {
+        this.root = null;
+    }
+    
+    insert(val) {
+        this.root = this.insertNode(this.root, val);
+    }
+    
+    insertNode(node, val) {
+        if (!node) return new TreeNode(val);
+        
+        if (val < node.val) {
+            node.left = this.insertNode(node.left, val);
+        } else {
+            node.right = this.insertNode(node.right, val);
+        }
+        return node;
+    }
+    
+    search(val) {
+        return this.searchNode(this.root, val);
+    }
+    
+    searchNode(node, val) {
+        if (!node || node.val === val) return node;
+        
+        if (val < node.val) {
+            return this.searchNode(node.left, val);
+        }
+        return this.searchNode(node.right, val);
+    }
+}</code></pre>
+                    </div>
+
+                    <button class="audio-btn mt-4" onclick="playAudio(this, 'Explain binary search trees, their properties, operations, and tree traversal methods.')">
+                        🎵 Master Trees
+                    </button>
+                </div>
+
+                <div class="topic-card">
+                    <h4 class="text-2xl font-semibold mb-4 text-indigo-600">5. Hash Tables - Lightning Fast Lookups</h4>
+                    <p class="mb-4">Hash tables provide average O(1) access time using hash functions to map keys to array indices.</p>
+
+                    <div class="visualization">
+                        <h5 class="font-semibold mb-3">Hash Table Structure</h5>
+                        <div class="grid grid-cols-5 gap-2 max-w-md mx-auto">
+                            <div class="text-center">
+                                <div class="array-element bg-yellow-500">0</div>
+                                <div class="text-xs mt-1">null</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="array-element bg-yellow-500">1</div>
+                                <div class="text-xs mt-1">"key1"</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="array-element bg-yellow-500">2</div>
+                                <div class="text-xs mt-1">null</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="array-element bg-yellow-500">3</div>
+                                <div class="text-xs mt-1">"key2"</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="array-element bg-yellow-500">4</div>
+                                <div class="text-xs mt-1">null</div>
+                            </div>
+                        </div>
+                        <p class="mt-2 text-sm">hash("key1") = 1, hash("key2") = 3</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">⚡ Advantages</h5>
+                            <ul class="space-y-1 text-sm">
+                                <li>• Average O(1) insert/delete/search</li>
+                                <li>• Perfect for key-value storage</li>
+                                <li>• Great for counting, caching</li>
+                                <li>• Constant time complexity (average)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">⚠️ Challenges</h5>
+                            <ul class="space-y-1 text-sm">
+                                <li>• Collision handling needed</li>
+                                <li>• No ordering of elements</li>
+                                <li>• Worst case O(n) if many collisions</li>
+                                <li>• Memory overhead for sparse data</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="code-block mt-6">
+                        <h5 class="text-white font-semibold mb-2">🔑 Hash Table Applications</h5>
+                        <pre class="text-gray-300"><code>// Two Sum using Hash Map
+function twoSum(nums, target) {
+    const map = new Map();
+    for (let i = 0; i < nums.length; i++) {
+        const complement = target - nums[i];
+        if (map.has(complement)) {
+            return [map.get(complement), i];
+        }
+        map.set(nums[i], i);
+    }
+    return [];
+}
+
+// Frequency Counter
+function charFrequency(str) {
+    const freq = new Map();
+    for (let char of str) {
+        freq.set(char, (freq.get(char) || 0) + 1);
+    }
+    return freq;
+}</code></pre>
+                    </div>
+
+                    <button class="audio-btn mt-4" onclick="playAudio(this, 'Explain hash tables, collision handling, and their practical applications in programming.')">
+                        🎵 Hash Tables Mastery
+                    </button>
+                </div>
+
+                <div class="quiz-container">
+                    <h4 class="text-2xl font-semibold mb-4 text-gray-800">📊 Data Structures Quiz</h4>
+                    <div class="space-y-4">
+                        <div class="practice-question">
+                            <p><strong>Q1:</strong> When should you choose a linked list over an array?</p>
+                            <div class="toggle-answer-btn" onclick="toggleAnswer(this)">Show Answer</div>
+                            <div class="answer">
+                                <p><strong>A:</strong> When you need frequent insertions/deletions and the size varies significantly. Arrays are better for random access and when size is relatively stable.</p>
+                            </div>
+                        </div>
+
+                        <div class="practice-question">
+                            <p><strong>Q2:</strong> What data structure would you use to implement browser "back" functionality?</p>
+                            <div class="toggle-answer-btn" onclick="toggleAnswer(this)">Show Answer</div>
+                            <div class="answer">
+                                <p><strong>A:</strong> Stack! Each page visit is pushed onto the stack, and hitting "back" pops the most recent page (LIFO).</p>
+                            </div>
+                        </div>
+
+                        <div class="practice-question">
+                            <p><strong>Q3:</strong> Why is inserting at the beginning of an array O(n)?</p>
+                            <div class="toggle-answer-btn" onclick="toggleAnswer(this)">Show Answer</div>
+                            <div class="answer">
+                                <p><strong>A:</strong> Because all existing elements must be shifted one position to the right to make space for the new element.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Algorithms Tab -->
+        <div id="algorithms" class="tab-content">
+            <section class="section-card">
+                <h3 class="text-4xl font-bold mb-8 text-center">⚡ Essential Algorithms</h3>
+
+                <div class="topic-card">
+                    <h4 class="text-2xl font-semibold mb-4 text-indigo-600">1. Searching Algorithms</h4>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold text-orange-600 mb-3">🔍 Linear Search</h5>
+                            <div class="complexity-badge complexity-poor">O(n) Time</div>
+                            <div class="complexity-badge complexity-excellent">O(1) Space</div>
+
+                            <div class="code-block mt-4">
+                                <pre class="text-gray-300 text-sm"><code>function linearSearch(arr, target) {
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] === target) {
+            return i; // Found at index i
+        }
+    }
+    return -1; // Not found
+}
+
+// Works on: Any array (sorted or unsorted)
+// Best case: O(1) - target is first element
+// Worst case: O(n) - target is last or missing</code></pre>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h5 class="font-semibold text-green-600 mb-3">🎯 Binary Search</h5>
+                            <div class="complexity-badge complexity-excellent">O(log n) Time</div>
+                            <div class="complexity-badge complexity-excellent">O(1) Space</div>
+
+                            <div class="code-block mt-4">
+                                <pre class="text-gray-300 text-sm"><code>function binarySearch(arr, target) {
+    let left = 0, right = arr.length - 1;
+    
+    while (left <= right) {
+        let mid = Math.floor((left + right) / 2);
+        if (arr[mid] === target) return mid;
+        if (arr[mid] < target) left = mid + 1;
+        else right = mid - 1;
+    }
+    return -1;
+}
+
+// Requirement: Array must be SORTED
+// Eliminates half of search space each step</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="audio-btn mt-4" onclick="playAudio(this, 'Explain linear search vs binary search with examples and when to use each algorithm.')">
+                        🎵 Master Search Algorithms
+                    </button>
+                </div>
+
+                <div class="topic-card">
+                    <h4 class="text-2xl font-semibold mb-4 text-indigo-600">2. Sorting Algorithms Masterclass</h4>
+
+                    <div class="overflow-x-auto mb-6">
+                        <table class="w-full bg-gray-50 border border-gray-200 rounded-lg">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="py-3 px-4 text-left font-semibold">Algorithm</th>
+                                    <th class="py-3 px-4 text-center font-semibold">Best</th>
+                                    <th class="py-3 px-4 text-center font-semibold">Average</th>
+                                    <th class="py-3 px-4 text-center font-semibold">Worst</th>
+                                    <th class="py-3 px-4 text-center font-semibold">Space</th>
+                                    <th class="py-3 px-4 text-center font-semibold">Stable?</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm">
+                                <tr class="border-t">
+                                    <td class="py-2 px-4 font-medium">Bubble Sort</td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-good">O(n)</span></td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-poor">O(n²)</span></td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-poor">O(n²)</span></td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-excellent">O(1)</span></td>
+                                    <td class="py-2 px-4 text-center">✅</td>
+                                </tr>
+                                <tr class="border-t">
+                                    <td class="py-2 px-4 font-medium">Selection Sort</td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-poor">O(n²)</span></td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-poor">O(n²)</span></td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-poor">O(n²)</span></td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-excellent">O(1)</span></td>
+                                    <td class="py-2 px-4 text-center">❌</td>
+                                </tr>
+                                <tr class="border-t">
+                                    <td class="py-2 px-4 font-medium">Insertion Sort</td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-good">O(n)</span></td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-poor">O(n²)</span></td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-poor">O(n²)</span></td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-excellent">O(1)</span></td>
+                                    <td class="py-2 px-4 text-center">✅</td>
+                                </tr>
+                                <tr class="border-t">
+                                    <td class="py-2 px-4 font-medium">Merge Sort</td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-good">O(n log n)</span></td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-good">O(n log n)</span></td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-good">O(n log n)</span></td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-good">O(n)</span></td>
+                                    <td class="py-2 px-4 text-center">✅</td>
+                                </tr>
+                                <tr class="border-t">
+                                    <td class="py-2 px-4 font-medium">Quick Sort</td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-good">O(n log n)</span></td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-good">O(n log n)</span></td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-poor">O(n²)</span></td>
+                                    <td class="py-2 px-4 text-center"><span class="complexity-badge complexity-excellent">O(log n)</span></td>
+                                    <td class="py-2 px-4 text-center">❌</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold text-blue-600 mb-3">🚀 Quick Sort Implementation</h5>
+                            <div class="code-block">
+                                <pre class="text-gray-300 text-sm"><code>function quickSort(arr, low = 0, high = arr.length - 1) {
+    if (low < high) {
+        let pivotIndex = partition(arr, low, high);
+        quickSort(arr, low, pivotIndex - 1);
+        quickSort(arr, pivotIndex + 1, high);
+    }
+    return arr;
+}
+
+function partition(arr, low, high) {
+    let pivot = arr[high];
+    let i = low - 1;
+    
+    for (let j = low; j < high; j++) {
+        if (arr[j] <= pivot) {
+            i++;
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+    }
+    [arr[i + 1], arr[high]] = [arr[high], arr[i + 1]];
+    return i + 1;
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h5 class="font-semibold text-green-600 mb-3">🔀 Merge Sort Implementation</h5>
+                            <div class="code-block">
+                                <pre class="text-gray-300 text-sm"><code>function mergeSort(arr) {
+    if (arr.length <= 1) return arr;
+    
+    const mid = Math.floor(arr.length / 2);
+    const left = mergeSort(arr.slice(0, mid));
+    const right = mergeSort(arr.slice(mid));
+    
+    return merge(left, right);
+}
+
+function merge(left, right) {
+    let result = [];
+    let i = 0, j = 0;
+    
+    while (i < left.length && j < right.length) {
+        if (left[i] <= right[j]) {
+            result.push(left[i++]);
+        } else {
+            result.push(right[j++]);
+        }
+    }
+    
+    return result.concat(left.slice(i), right.slice(j));
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="audio-btn mt-4" onclick="playAudio(this, 'Explain the key sorting algorithms, their complexities, and when to use each one.')">
+                        🎵 Sorting Algorithms Deep Dive
+                    </button>
+                </div>
+
+                <div class="quiz-container">
+                    <h4 class="text-2xl font-semibold mb-4 text-gray-800">🧮 Algorithms Quiz</h4>
+                    <div class="space-y-4">
+                        <div class="practice-question">
+                            <p><strong>Q1:</strong> Why does Quick Sort have O(n²) worst-case complexity?</p>
+                            <div class="toggle-answer-btn" onclick="toggleAnswer(this)">Show Answer</div>
+                            <div class="answer">
+                                <p><strong>A:</strong> When the pivot is always the smallest or largest element (e.g., in already sorted arrays), it creates unbalanced partitions, leading to n levels of recursion with O(n) work each.</p>
+                            </div>
+                        </div>
+
+                        <div class="practice-question">
+                            <p><strong>Q2:</strong> Which sorting algorithm would you choose for sorting a massive dataset that doesn't fit in memory?</p>
+                            <div class="toggle-answer-btn" onclick="toggleAnswer(this)">Show Answer</div>
+                            <div class="answer">
+                                <p><strong>A:</strong> Merge Sort! Its divide-and-conquer approach works well with external storage, and it has guaranteed O(n log n) performance.</p>
+                            </div>
+                        </div>
+
+                        <div class="practice-question">
+                            <p><strong>Q3:</strong> What makes binary search so much faster than linear search?</p>
+                            <div class="toggle-answer-btn" onclick="toggleAnswer(this)">Show Answer</div>
+                            <div class="answer">
+                                <p><strong>A:</strong> Binary search eliminates half of the remaining possibilities with each comparison. For 1 million elements, it needs at most 20 comparisons vs up to 1 million for linear search!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Practice Tab -->
+        <div id="practice" class="tab-content">
+            <section class="section-card">
+                <h3 class="text-4xl font-bold mb-8 text-center">💪 Practice Problems</h3>
+
+                <div class="topic-card">
+                    <h4 class="text-2xl font-semibold mb-4 text-indigo-600">🟢 Easy Problems</h4>
+
+                    <div class="space-y-4">
+                        <div class="practice-question">
+                            <h5 class="font-semibold text-lg mb-2">1. Two Sum</h5>
+                            <p class="mb-2"><strong>Problem:</strong> Given an array of integers and a target sum, return indices of two numbers that add up to the target.</p>
+                            <p class="text-sm text-gray-600 mb-2"><strong>Example:</strong> nums = [2,7,11,15], target = 9 → Output: [0,1]</p>
+                            <div class="toggle-answer-btn" onclick="toggleAnswer(this)">Show Solution</div>
+                            <div class="answer">
+                                <div class="code-block">
+                                    <pre class="text-gray-300 text-sm"><code>function twoSum(nums, target) {
+    const map = new Map();
+    
+    for (let i = 0; i < nums.length; i++) {
+        const complement = target - nums[i];
+        if (map.has(complement)) {
+            return [map.get(complement), i];
+        }
+        map.set(nums[i], i);
+    }
+    return [];
+}
+
+// Time: O(n), Space: O(n)
+// Key insight: Use HashMap to store complements</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="practice-question">
+                            <h5 class="font-semibold text-lg mb-2">2. Valid Parentheses</h5>
+                            <p class="mb-2"><strong>Problem:</strong> Given a string containing just '(', ')', '{', '}', '[' and ']', determine if the input string is valid.</p>
+                            <p class="text-sm text-gray-600 mb-2"><strong>Example:</strong> "()" → true, "()[]{}" → true, "(]" → false</p>
+                            <div class="toggle-answer-btn" onclick="toggleAnswer(this)">Show Solution</div>
+                            <div class="answer">
+                                <div class="code-block">
+                                    <pre class="text-gray-300 text-sm"><code>function isValid(s) {
+    const stack = [];
+    const pairs = { ')': '(', '}': '{', ']': '[' };
+    
+    for (let char of s) {
+        if (char in pairs) {
+            if (stack.pop() !== pairs[char]) return false;
+        } else {
+            stack.push(char);
+        }
+    }
+    
+    return stack.length === 0;
+}
+
+// Time: O(n), Space: O(n)
+// Perfect use case for Stack data structure!</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h4 class="text-2xl font-semibold mb-4 text-indigo-600">🟡 Medium Problems</h4>
+
+                    <div class="space-y-4">
+                        <div class="practice-question">
+                            <h5 class="font-semibold text-lg mb-2">3. Maximum Subarray (Kadane's Algorithm)</h5>
+                            <p class="mb-2"><strong>Problem:</strong> Find the contiguous subarray with the largest sum.</p>
+                            <p class="text-sm text-gray-600 mb-2"><strong>Example:</strong> [-2,1,-3,4,-1,2,1,-5,4] → 6 (subarray [4,-1,2,1])</p>
+                            <div class="toggle-answer-btn" onclick="toggleAnswer(this)">Show Solution</div>
+                            <div class="answer">
+                                <div class="code-block">
+                                    <pre class="text-gray-300 text-sm"><code>function maxSubArray(nums) {
+    let maxSoFar = nums[0];
+    let maxEndingHere = nums[0];
+    
+    for (let i = 1; i < nums.length; i++) {
+        // Either extend existing subarray or start new one
+        maxEndingHere = Math.max(nums[i], maxEndingHere + nums[i]);
+        maxSoFar = Math.max(maxSoFar, maxEndingHere);
+    }
+    
+    return maxSoFar;
+}
+
+// Time: O(n), Space: O(1)
+// Kadane's Algorithm - Dynamic Programming classic!</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="practice-question">
+                            <h5 class="font-semibold text-lg mb-2">4. Reverse Linked List</h5>
+                            <p class="mb-2"><strong>Problem:</strong> Reverse a singly linked list.</p>
+                            <p class="text-sm text-gray-600 mb-2"><strong>Example:</strong> 1→2→3→4→5 becomes 5→4→3→2→1</p>
+                            <div class="toggle-answer-btn" onclick="toggleAnswer(this)">Show Solution</div>
+                            <div class="answer">
+                                <div class="code-block">
+                                    <pre class="text-gray-300 text-sm"><code>function reverseList(head) {
+    let prev = null;
+    let current = head;
+    
+    while (current !== null) {
+        let nextTemp = current.next;  // Store next
+        current.next = prev;          // Reverse link
+        prev = current;               // Move prev forward
+        current = nextTemp;           // Move current forward
+    }
+    
+    return prev; // prev is the new head
+}
+
+// Time: O(n), Space: O(1)
+// Classic three-pointer technique!</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h4 class="text-2xl font-semibold mb-4 text-indigo-600">🔴 Hard Problems</h4>
+
+                    <div class="space-y-4">
+                        <div class="practice-question">
+                            <h5 class="font-semibold text-lg mb-2">5. Merge k Sorted Lists</h5>
+                            <p class="mb-2"><strong>Problem:</strong> Merge k sorted linked lists and return it as one sorted list.</p>
+                            <div class="toggle-answer-btn" onclick="toggleAnswer(this)">Show Solution</div>
+                            <div class="answer">
+                                <div class="code-block">
+                                    <pre class="text-gray-300 text-sm"><code>function mergeKLists(lists) {
+    if (!lists.length) return null;
+    
+    while (lists.length > 1) {
+        let mergedLists = [];
+        
+        for (let i = 0; i < lists.length; i += 2) {
+            let l1 = lists[i];
+            let l2 = lists[i + 1] || null;
+            mergedLists.push(mergeTwoLists(l1, l2));
+        }
+        
+        lists = mergedLists;
+    }
+    
+    return lists[0];
+}
+
+// Time: O(n log k), Space: O(1)
+// Divide and conquer approach!</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="audio-btn mt-6" onclick="playAudio(this, 'Explain the approach to solving these practice problems, focusing on pattern recognition and problem-solving strategies.')">
+                    🎵 Problem-Solving Strategies
+                </button>
+            </section>
+        </div>
+
+        <!-- Cheat Sheet Tab -->
+        <div id="cheatsheet" class="tab-content">
+            <section class="section-card">
+                <h3 class="text-4xl font-bold mb-8 text-center">📋 Ultimate DSA Cheat Sheet</h3>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="topic-card">
+                        <h4 class="text-xl font-semibold mb-4 text-indigo-600">🚀 Complexity Quick Reference</h4>
+
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="font-medium">Array Access:</span>
+                                <span class="complexity-badge complexity-excellent">O(1)</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-medium">Array Search:</span>
+                                <span class="complexity-badge complexity-good">O(n)</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-medium">Binary Search:</span>
+                                <span class="complexity-badge complexity-excellent">O(log n)</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-medium">Hash Table Access:</span>
+                                <span class="complexity-badge complexity-excellent">O(1)</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-medium">Linked List Access:</span>
+                                <span class="complexity-badge complexity-good">O(n)</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-medium">Stack/Queue Ops:</span>
+                                <span class="complexity-badge complexity-excellent">O(1)</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-medium">Merge Sort:</span>
+                                <span class="complexity-badge complexity-good">O(n log n)</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-medium">Quick Sort (avg):</span>
+                                <span class="complexity-badge complexity-good">O(n log n)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <h4 class="text-xl font-semibold mb-4 text-indigo-600">🎯 When to Use What</h4>
+
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <strong class="text-green-600">Use Arrays when:</strong>
+                                <ul class="mt-1 space-y-1 text-gray-700">
+                                    <li>• You need random access to elements</li>
+                                    <li>• Memory usage is critical</li>
+                                    <li>• Size is relatively fixed</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <strong class="text-blue-600">Use Linked Lists when:</strong>
+                                <ul class="mt-1 space-y-1 text-gray-700">
+                                    <li>• Frequent insertions/deletions</li>
+                                    <li>• Size varies significantly</li>
+                                    <li>• You don't need random access</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <strong class="text-purple-600">Use Hash Tables when:</strong>
+                                <ul class="mt-1 space-y-1 text-gray-700">
+                                    <li>• Fast lookups are critical</li>
+                                    <li>• Key-value relationships</li>
+                                    <li>• Counting occurrences</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <strong class="text-red-600">Use Trees when:</strong>
+                                <ul class="mt-1 space-y-1 text-gray-700">
+                                    <li>• Hierarchical data</li>
+                                    <li>• Range queries</li>
+                                    <li>• Ordered data with fast ops</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card mt-6">
+                    <h4 class="text-xl font-semibold mb-4 text-indigo-600">🧠 Problem-Solving Patterns</h4>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3 text-green-600">Two Pointers</h5>
+                            <p class="text-sm mb-2">Use when: Array/string problems with pairs or palindromes</p>
+                            <div class="code-block">
+                                <pre class="text-gray-300 text-xs"><code>let left = 0, right = arr.length - 1;
+while (left < right) {
+    // Process pair
+    if (condition) left++;
+    else right--;
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h5 class="font-semibold mb-3 text-blue-600">Sliding Window</h5>
+                            <p class="text-sm mb-2">Use when: Subarray/substring problems with constraints</p>
+                            <div class="code-block">
+                                <pre class="text-gray-300 text-xs"><code>let left = 0;
+for (let right = 0; right < arr.length; right++) {
+    // Expand window
+    while (windowInvalid) {
+        // Shrink window
+        left++;
+    }
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h5 class="font-semibold mb-3 text-purple-600">Fast & Slow Pointers</h5>
+                            <p class="text-sm mb-2">Use when: Cycle detection, finding middle</p>
+                            <div class="code-block">
+                                <pre class="text-gray-300 text-xs"><code>let slow = head, fast = head;
+while (fast && fast.next) {
+    slow = slow.next;
+    fast = fast.next.next;
+    if (slow === fast) return true; // Cycle
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h5 class="font-semibold mb-3 text-red-600">Divide & Conquer</h5>
+                            <p class="text-sm mb-2">Use when: Problems can be broken into smaller subproblems</p>
+                            <div class="code-block">
+                                <pre class="text-gray-300 text-xs"><code>function solve(problem) {
+    if (baseCase) return solution;
+    
+    subproblems = divide(problem);
+    solutions = subproblems.map(solve);
+    return combine(solutions);
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card mt-6">
+                    <h4 class="text-xl font-semibold mb-4 text-indigo-600">💡 Interview Tips</h4>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3 text-green-600">✅ Do This</h5>
+                            <ul class="space-y-2 text-sm">
+                                <li>• Always clarify the problem first</li>
+                                <li>• Start with a brute force solution</li>
+                                <li>• Think out loud about optimizations</li>
+                                <li>• Consider edge cases (empty, single element)</li>
+                                <li>• Trace through your code with examples</li>
+                                <li>• Discuss time/space complexity</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h5 class="font-semibold mb-3 text-red-600">❌ Avoid This</h5>
+                            <ul class="space-y-2 text-sm">
+                                <li>• Don't jump into coding immediately</li>
+                                <li>• Don't ignore the interviewer's hints</li>
+                                <li>• Don't get stuck on one approach</li>
+                                <li>• Don't forget to test your solution</li>
+                                <li>• Don't panic if you can't solve it perfectly</li>
+                                <li>• Don't ignore simpler solutions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="audio-btn mt-6" onclick="playAudio(this, 'Give final advice on mastering DSA, interview preparation, and becoming a better problem solver.')">
+                    🎵 Final Mastery Tips
+                </button>
+            </section>
+        </div>
+
+    </main>
+
+    <footer class="text-center py-8 bg-black bg-opacity-20 backdrop-filter backdrop-blur-lg text-white">
+        <p class="text-lg">🎯 You're ready to conquer any DSA challenge! Keep practicing! 🚀</p>
+        <p class="text-sm mt-2 opacity-75">Master the fundamentals, practice consistently, and success will follow.</p>
+    </footer>
+
+    <script>
+        // Global state
+        let currentAudio = null;
+        let completedSections = new Set();
+        let totalSections = 12; // Total number of topics
+
+        // Tab Management
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked nav tab
+            event.target.classList.add('active');
+        }
+
+        // Progress tracking
+        function updateProgress() {
+            const progress = (completedSections.size / totalSections) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            document.getElementById('progress-text').textContent = `Progress: ${Math.round(progress)}% Complete`;
+        }
+
+        function markSectionComplete(sectionId) {
+            completedSections.add(sectionId);
+            updateProgress();
+        }
+
+        // Answer Toggle Functionality
+        function toggleAnswer(button) {
+            const answerDiv = button.nextElementSibling;
+            if (answerDiv.style.display === 'block') {
+                answerDiv.style.display = 'none';
+                button.textContent = 'Show Answer';
+            } else {
+                answerDiv.style.display = 'block';
+                button.textContent = 'Hide Answer';
+                // Mark as completed when user views answer
+                markSectionComplete(`answer-${Date.now()}`);
+            }
+        }
+
+        // Helper functions for audio processing
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function pcmToWav(pcmData, sampleRate) {
+            const pcm16 = new Int16Array(pcmData);
+            const header = new ArrayBuffer(44);
+            const view = new DataView(header);
+            const numChannels = 1;
+            const bitsPerSample = 16;
+            const blockAlign = numChannels * bitsPerSample / 8;
+            const byteRate = sampleRate * blockAlign;
+            const dataSize = pcm16.length * 2;
+
+            // RIFF header
+            view.setUint32(0, 0x52494646, false); // "RIFF"
+            view.setUint32(4, 36 + dataSize, true);
+            view.setUint32(8, 0x57415645, false); // "WAVE"
+            // "fmt " sub-chunk
+            view.setUint32(12, 0x666d7420, false); // "fmt "
+            view.setUint32(16, 16, true); // Sub-chunk size
+            view.setUint16(20, 1, true); // Audio format (1 for PCM)
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, byteRate, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, bitsPerSample, true);
+            // "data" sub-chunk
+            view.setUint32(36, 0x64617461, false); // "data"
+            view.setUint32(40, dataSize, true);
+
+            const wavBlob = new Blob([header, pcm16], {
+                type: 'audio/wav'
+            });
+            return wavBlob;
+        }
+
+        // TTS Audio Generation and Playback
+        async function playAudio(button, text) {
+            if (button.classList.contains('loading')) return;
+
+            // Stop any currently playing audio
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+                // Reset the button that was playing
+                const playingButton = document.querySelector('.audio-btn.playing');
+                if (playingButton) {
+                    playingButton.innerHTML = playingButton.dataset.originalText || '🎵 Explain this topic';
+                    playingButton.classList.remove('playing');
+                }
+            }
+
+            const originalText = button.innerHTML;
+            button.dataset.originalText = originalText;
+            button.classList.add('loading');
+            button.innerHTML = `<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Generating...`;
+
+            try {
+                const prompt = `Explain this topic in a clear, encouraging, and educational way for a student studying data structures and algorithms: ${text}`;
+                const payload = {
+                    contents: [{
+                        parts: [{
+                            text: prompt
+                        }]
+                    }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                    },
+                    model: "gemini-2.5-flash-preview-tts"
+                };
+
+                const apiKey = "AIzaSyBcZnpxLShGEcdMwWiPp5_GxW_LV4zPN0s"; // API key is handled by the environment
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    const sampleRateMatch = mimeType.match(/rate=(\d+)/);
+                    const sampleRate = sampleRateMatch ? parseInt(sampleRateMatch[1], 10) : 24000;
+                    const pcmData = base64ToArrayBuffer(audioData);
+                    const wavBlob = pcmToWav(pcmData, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+
+                    currentAudio = new Audio(audioUrl);
+                    currentAudio.play();
+                    button.classList.add('playing');
+                    button.innerHTML = `🔊 Playing...`;
+
+                    currentAudio.onended = () => {
+                        button.innerHTML = originalText;
+                        button.classList.remove('playing');
+                        currentAudio = null;
+                        // Mark section as completed when audio finishes
+                        markSectionComplete(`audio-${text.substring(0, 20)}`);
+                    };
+
+                } else {
+                    throw new Error("Invalid audio data in response.");
+                }
+
+            } catch (error) {
+                console.error("Error generating audio:", error);
+
+                // Fallback: Create a simple notification instead of alert
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+                    color: white;
+                    padding: 1rem 1.5rem;
+                    border-radius: 0.5rem;
+                    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+                    z-index: 1000;
+                    font-weight: 600;
+                `;
+                notification.textContent = "Audio unavailable. But you've got the written content! 📚";
+                document.body.appendChild(notification);
+
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 3000);
+
+            } finally {
+                button.classList.remove('loading');
+                if (!button.classList.contains('playing')) {
+                    button.innerHTML = originalText;
+                }
+            }
+        }
+
+        // Smooth scrolling for anchor links
+        function setupSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Enhanced interactivity
+        function addInteractiveFeatures() {
+            // Add click effects to complexity badges
+            document.querySelectorAll('.complexity-badge').forEach(badge => {
+                badge.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+
+            // Add hover effects to code blocks
+            document.querySelectorAll('.code-block').forEach(block => {
+                block.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                    this.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.15)';
+                });
+
+                block.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+
+            // Add progress feedback when sections are viewed
+            const observerOptions = {
+                threshold: 0.5,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const sectionId = entry.target.id || entry.target.className;
+                        if (sectionId && !completedSections.has(sectionId)) {
+                            markSectionComplete(sectionId);
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all topic cards
+            document.querySelectorAll('.topic-card').forEach(card => {
+                observer.observe(card);
+            });
+        }
+
+        // Keyboard shortcuts
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', function(e) {
+                // Alt + number keys to switch tabs
+                if (e.altKey) {
+                    switch (e.key) {
+                        case '1':
+                            e.preventDefault();
+                            document.querySelector('[onclick="showTab(\'fundamentals\')"]').click();
+                            break;
+                        case '2':
+                            e.preventDefault();
+                            document.querySelector('[onclick="showTab(\'datastructures\')"]').click();
+                            break;
+                        case '3':
+                            e.preventDefault();
+                            document.querySelector('[onclick="showTab(\'algorithms\')"]').click();
+                            break;
+                        case '4':
+                            e.preventDefault();
+                            document.querySelector('[onclick="showTab(\'practice\')"]').click();
+                            break;
+                        case '5':
+                            e.preventDefault();
+                            document.querySelector('[onclick="showTab(\'cheatsheet\')"]').click();
+                            break;
+                    }
+                }
+
+                // Escape key to stop audio
+                if (e.key === 'Escape' && currentAudio) {
+                    currentAudio.pause();
+                    currentAudio = null;
+                    const playingButton = document.querySelector('.audio-btn.playing');
+                    if (playingButton) {
+                        playingButton.innerHTML = playingButton.dataset.originalText || '🎵 Explain this topic';
+                        playingButton.classList.remove('playing');
+                    }
+                }
+            });
+        }
+
+        // Welcome animation
+        function playWelcomeAnimation() {
+            const elements = document.querySelectorAll('.section-card, .topic-card');
+            elements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+
+                setTimeout(() => {
+                    element.style.transition = 'all 0.6s ease';
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        }
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 DSA Master Academy initializing...');
+
+            setupSmoothScrolling();
+            addInteractiveFeatures();
+            setupKeyboardShortcuts();
+            updateProgress();
+
+            // Play welcome animation after a short delay
+            setTimeout(playWelcomeAnimation, 300);
+
+            // Show keyboard shortcuts hint
+            setTimeout(() => {
+                const hint = document.createElement('div');
+                hint.style.cssText = `
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    background: rgba(0, 0, 0, 0.8);
+                    color: white;
+                    padding: 1rem;
+                    border-radius: 0.5rem;
+                    font-size: 0.875rem;
+                    z-index: 1000;
+                    max-width: 300px;
+                `;
+                hint.innerHTML = `
+                    <strong>💡 Pro Tips:</strong><br>
+                    • Alt + 1-5: Switch tabs<br>
+                    • Esc: Stop audio<br>
+                    • Click complexity badges for fun!
+                `;
+                document.body.appendChild(hint);
+
+                setTimeout(() => {
+                    hint.style.opacity = '0';
+                    hint.style.transform = 'translateY(20px)';
+                    setTimeout(() => document.body.removeChild(hint), 300);
+                }, 5000);
+            }, 2000);
+
+            console.log('✅ DSA Master Academy ready! Happy learning! 🎯');
+        });
+    </script>
+</body>
+
+</html>
